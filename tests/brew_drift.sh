@@ -181,7 +181,7 @@ main() {
 
         canonical=""
 
-        if printf "%s\n" "$installedFormulae" "$installedCasks" | grep -qx "$item"; then
+        if grep -qx "$item" < <(printf "%s\n" "$installedFormulae" "$installedCasks"); then
             canonical="$item"
         else
             canonical="$(printf "%s\n" "$aliasMap" | awk -v key="$item" '$1 == key { print $2; exit }')"
@@ -206,16 +206,16 @@ main() {
     local driftDetected=0
 
     for item in $installedLeaves; do
-        if ! printf "%s\n" "$resolvedDeclared" | grep -qx "$item" \
-            && ! printf "%s\n" "$allowlist" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$resolvedDeclared" \
+            && ! grep -qx "$item" <<< "$allowlist"; then
             print_error "installed but not declared (formula): $item"
             driftDetected=1
         fi
     done
 
     for item in $installedCasks; do
-        if ! printf "%s\n" "$resolvedDeclared" | grep -qx "$item" \
-            && ! printf "%s\n" "$allowlist" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$resolvedDeclared" \
+            && ! grep -qx "$item" <<< "$allowlist"; then
             print_error "installed but not declared (cask): $item"
             driftDetected=1
         fi
@@ -227,8 +227,8 @@ main() {
             homebrew/cask | homebrew/core) continue ;;
         esac
 
-        if ! printf "%s\n" "$declaredTaps" | grep -qx "$item" \
-            && ! printf "%s\n" "$allowlist" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$declaredTaps" \
+            && ! grep -qx "$item" <<< "$allowlist"; then
             print_error "tapped but not declared: $item"
             driftDetected=1
         fi
@@ -236,8 +236,8 @@ main() {
     done
 
     for item in $installedMasIds; do
-        if ! printf "%s\n" "$declaredMasIds" | grep -qx "$item" \
-            && ! printf "%s\n" "$allowlist" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$declaredMasIds" \
+            && ! grep -qx "$item" <<< "$allowlist"; then
             print_error "installed but not declared (App Store): $item"
             driftDetected=1
         fi
@@ -246,13 +246,13 @@ main() {
     # Check for declared entries missing on this machine (warnings only).
 
     for item in $declaredMasIds; do
-        if ! printf "%s\n" "$installedMasIds" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$installedMasIds"; then
             print_warning "declared but not installed (App Store): $item"
         fi
     done
 
     for item in $declaredTaps; do
-        if ! printf "%s\n" "$installedTaps" | grep -qx "$item"; then
+        if ! grep -qx "$item" <<< "$installedTaps"; then
             print_warning "declared but not tapped: $item"
         fi
     done
