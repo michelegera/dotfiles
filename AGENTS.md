@@ -119,7 +119,7 @@ Machine-specific overrides live outside the repository:
 ### Tool-specific coupling
 
 - Preserve `src/shell/config/fish/completions/oc.fish`: it overrides Fish's OpenConnect completion, which would otherwise source OpenCode help text as Fish code, and delegates to `opencode --completions fish` instead.
-- The Ink Meridian palette is duplicated across Fish/FZF settings and tool-specific eza, lazygit, Ghostty, bat, OpenCode, and tuicr formats; there is no single local palette source. Coordinate theme changes across the relevant files. After changing bat themes, run `bat cache --build`.
+- The Ink Meridian palette is duplicated across Fish/FZF settings and tool-specific eza, lazygit, bat, OpenCode, and tuicr formats; there is no single local palette source. Coordinate theme changes across the relevant files. After changing bat themes, run `bat cache --build`.
 - Worktrunk and OpenCode both use repository-local `.worktrees`; the root `.gitignore` already excludes that path.
 - `src/shell/scripts/ai-commit-msg` actually creates a commit. With a path it stages and commits only that path; without one it commits the existing staged diff. LazyGit invokes the path-specific form.
 - `src/shell/scripts/no_automount` is privileged and modifies `/etc/fstab`; it is not a read-only disk inspection helper.
