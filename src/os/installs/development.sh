@@ -14,8 +14,10 @@ set +e
 print_in_purple "\n   Development\n\n"
 
 brew_install "Bruno" "bruno"
+brew_install "Docker Desktop" "docker-desktop"
 brew_install "Medis" "medis"
 brew_install "Postico" "postico"
+brew_install "Rex" "rex-app"
 brew_install "Tuicr" "tuicr"
 brew_install "Zed" "zed"
 

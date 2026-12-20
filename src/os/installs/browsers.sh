@@ -17,6 +17,7 @@ print_in_purple "\n   Browsers\n"
 
 printf "\n"
 
+brew_install "Ardia" "ardia"
 brew_install "Chrome" "google-chrome"
 brew_install "Firefox" "firefox"
 

@@ -30,6 +30,7 @@ brew_install "Purge" "purge" "--cask"
 brew_install "Raycast" "raycast"
 brew_install "Shottr" "shottr"
 brew_install "Spotify" "spotify"
+brew_install "The Unarchiver" "the-unarchiver"
 brew_install "Transmission" "transmission" "--cask"
 brew_install "Transmit" "transmit"
 
