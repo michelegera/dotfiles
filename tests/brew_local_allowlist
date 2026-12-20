@@ -6,11 +6,6 @@
 
 # Formulae
 
-# Legacy PostgreSQL install, kept until the data is migrated to the
-# unversioned formula declared in src/os/installs/tools.sh (needs
-# pg_upgrade or dump/restore).
-postgresql@17
-
 # Casks
 
 # Mac App Store
