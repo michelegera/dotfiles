@@ -14,7 +14,6 @@ set +e
 print_in_purple "\n   Communications\n\n"
 
 brew_install "Discord" "discord"
-brew_install "Slack" "slack"
 brew_install "Telegram Desktop" "telegram-desktop"
 brew_install "WhatsApp" "whatsapp"
 
