@@ -10,8 +10,7 @@ git:
   overrideGpg: true
 gui:
   nerdFontsVersion: "3"
-  # Branch-drawing glyphs are drawn natively by Ghostty (even through tmux),
-  # instead of the classic fallback lazygit picks because tmux reports itself.
+  # Branch-drawing glyphs are drawn natively by Ghostty.
   commitGraphStyle: "detailed"
   # Ink Meridian
   theme:

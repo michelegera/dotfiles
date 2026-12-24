@@ -21,8 +21,8 @@ main() {
     #   * `brew_local_allowlist` is a plain list, not a shell script.
     #   * `utils/` is a vendored helper (see `utils/README.md`), not project
     #     code, so it is not ours to lint.
-    #   * `src/shell/config/tmux/plugins/` and `src/shell/config/opencode/skills/`
-    #     hold vendored, git-ignored third-party code, not project code.
+    #   * `src/shell/config/opencode/skills/` holds vendored, git-ignored
+    #     third-party code, not project code.
 
     while IFS= read -r -d '' file; do
         filesToCheck+=("$file")
@@ -35,7 +35,6 @@ main() {
             ! -path '../src/os/preferences/*.applescript' \
             ! -name 'brew_local_allowlist' \
             ! -path '../utils/*' \
-            ! -path '../src/shell/config/tmux/plugins/*' \
             ! -path '../src/shell/config/opencode/skills/*' \
             -print0
     )

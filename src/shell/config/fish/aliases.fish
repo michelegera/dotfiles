@@ -36,12 +36,6 @@ alias yarm 'yarn remove'
 alias yaru 'yarn run'
 alias yat 'yarn test'
 
-# Tmux
-alias txa 'tmux attach-session -t'
-alias txk 'tmux kill-session -t'
-alias txl 'tmux list-sessions'
-alias txn 'tmux new -s'
-
 # Worktrunk
 alias wts 'wt switch'
 
