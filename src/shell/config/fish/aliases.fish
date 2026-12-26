@@ -25,17 +25,6 @@ alias rc 'rails console'
 alias rdbm 'rails db:migrate'
 alias rs 'rails server'
 
-# Yarn
-alias ya yarn
-alias yaa 'yarn add'
-alias yaad 'yarn add --dev'
-alias yaga 'yarn global add'
-alias yagrm 'yarn global remove'
-alias yai 'yarn init'
-alias yarm 'yarn remove'
-alias yaru 'yarn run'
-alias yat 'yarn test'
-
 # Worktrunk
 alias wts 'wt switch'
 
